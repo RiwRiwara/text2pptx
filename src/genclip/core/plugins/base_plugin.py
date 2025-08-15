@@ -11,6 +11,7 @@ from pptx.enum.text import PP_ALIGN
 
 from ..slide_factory import SlidePlugin
 from ..config import LAYOUT_CONFIG
+from ..advanced_formatting import AdvancedFormatter
 
 
 class BaseSlidePlugin(SlidePlugin):
@@ -58,10 +59,15 @@ class BaseSlidePlugin(SlidePlugin):
         text_frame.text = text_config['text']
         
         if 'formatting' in text_config:
-            self.formatter.apply_text_formatting(
-                text_frame.paragraphs[0], 
-                text_config['formatting']
-            )
+            if isinstance(text_config['formatting'], dict) and 'paragraphs' in text_config['formatting']:
+                # Use advanced text formatting
+                AdvancedFormatter.apply_advanced_text_formatting(text_frame, text_config['formatting'])
+            else:
+                # Use simple formatting
+                self.formatter.apply_text_formatting(
+                    text_frame.paragraphs[0], 
+                    text_config['formatting']
+                )
         
         return textbox
 

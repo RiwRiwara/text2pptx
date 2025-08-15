@@ -1,0 +1,236 @@
+{
+  "presentation": {
+    "title": "Shapes Showcase",
+    "author": "GenClip",
+    "description": "Demonstration of all shape types and formatting options"
+  },
+  "slides": [
+    {
+      "type": "shapes",
+      "title": {
+        "text": "Basic AutoShapes",
+        "formatting": {"font_size": 28, "bold": true}
+      },
+      "shapes": [
+        {
+          "shape_type": "autoshape",
+          "type": "rectangle",
+          "position": {"x": 1, "y": 2},
+          "size": {"width": 1.5, "height": 1},
+          "formatting": {
+            "fill": {"type": "solid", "color": "#3498db"},
+            "line": {"color": "#2980b9", "width": 2}
+          },
+          "text": "Rectangle"
+        },
+        {
+          "shape_type": "autoshape",
+          "type": "oval",
+          "position": {"x": 3, "y": 2},
+          "size": {"width": 1.5, "height": 1},
+          "formatting": {
+            "fill": {"type": "solid", "color": "#e74c3c"},
+            "line": {"color": "#c0392b", "width": 2}
+          },
+          "text": "Oval"
+        },
+        {
+          "shape_type": "autoshape",
+          "type": "triangle",
+          "position": {"x": 5, "y": 2},
+          "size": {"width": 1.5, "height": 1},
+          "formatting": {
+            "fill": {"type": "solid", "color": "#2ecc71"},
+            "line": {"color": "#27ae60", "width": 2}
+          },
+          "text": "Triangle"
+        },
+        {
+          "shape_type": "autoshape",
+          "type": "diamond",
+          "position": {"x": 7, "y": 2},
+          "size": {"width": 1.5, "height": 1},
+          "formatting": {
+            "fill": {"type": "solid", "color": "#f39c12"},
+            "line": {"color": "#e67e22", "width": 2}
+          },
+          "text": "Diamond"
+        }
+      ]
+    },
+    {
+      "type": "shapes",
+      "title": {
+        "text": "Stars and Polygons",
+        "formatting": {"font_size": 28, "bold": true}
+      },
+      "shapes": [
+        {
+          "shape_type": "autoshape",
+          "type": "star_5",
+          "position": {"x": 1, "y": 2},
+          "size": {"width": 1.5, "height": 1.5},
+          "formatting": {
+            "fill": {"type": "gradient", "colors": ["#f1c40f", "#f39c12"]},
+            "line": {"color": "#e67e22", "width": 3}
+          }
+        },
+        {
+          "shape_type": "autoshape",
+          "type": "pentagon",
+          "position": {"x": 3, "y": 2},
+          "size": {"width": 1.5, "height": 1.5},
+          "formatting": {
+            "fill": {"type": "solid", "color": "#9b59b6"},
+            "line": {"color": "#8e44ad", "width": 2}
+          }
+        },
+        {
+          "shape_type": "autoshape",
+          "type": "hexagon",
+          "position": {"x": 5, "y": 2},
+          "size": {"width": 1.5, "height": 1.5},
+          "formatting": {
+            "fill": {"type": "solid", "color": "#1abc9c"},
+            "line": {"color": "#16a085", "width": 2}
+          }
+        },
+        {
+          "shape_type": "autoshape",
+          "type": "octagon",
+          "position": {"x": 7, "y": 2},
+          "size": {"width": 1.5, "height": 1.5},
+          "formatting": {
+            "fill": {"type": "solid", "color": "#e67e22"},
+            "line": {"color": "#d35400", "width": 2}
+          }
+        }
+      ]
+    },
+    {
+      "type": "shapes",
+      "title": {
+        "text": "Arrows and Callouts",
+        "formatting": {"font_size": 28, "bold": true}
+      },
+      "shapes": [
+        {
+          "shape_type": "autoshape",
+          "type": "arrow_right",
+          "position": {"x": 1, "y": 2},
+          "size": {"width": 2, "height": 1},
+          "formatting": {
+            "fill": {"type": "solid", "color": "#3498db"},
+            "line": {"color": "#2980b9", "width": 2}
+          },
+          "text": "Right"
+        },
+        {
+          "shape_type": "autoshape",
+          "type": "arrow_left",
+          "position": {"x": 4, "y": 2},
+          "size": {"width": 2, "height": 1},
+          "formatting": {
+            "fill": {"type": "solid", "color": "#e74c3c"},
+            "line": {"color": "#c0392b", "width": 2}
+          },
+          "text": "Left"
+        },
+        {
+          "shape_type": "autoshape",
+          "type": "callout_1",
+          "position": {"x": 1, "y": 4},
+          "size": {"width": 2.5, "height": 1.5},
+          "formatting": {
+            "fill": {"type": "solid", "color": "#f1c40f"},
+            "line": {"color": "#f39c12", "width": 2}
+          },
+          "text": "Callout Box"
+        },
+        {
+          "shape_type": "autoshape",
+          "type": "cloud",
+          "position": {"x": 5, "y": 4},
+          "size": {"width": 2.5, "height": 1.5},
+          "formatting": {
+            "fill": {"type": "solid", "color": "#ecf0f1"},
+            "line": {"color": "#bdc3c7", "width": 2}
+          },
+          "text": "Cloud"
+        }
+      ]
+    },
+    {
+      "type": "shapes",
+      "title": {
+        "text": "Connectors and Freeforms",
+        "formatting": {"font_size": 28, "bold": true}
+      },
+      "shapes": [
+        {
+          "shape_type": "autoshape",
+          "type": "oval",
+          "position": {"x": 1, "y": 2},
+          "size": {"width": 1.5, "height": 1},
+          "formatting": {
+            "fill": {"type": "solid", "color": "#3498db"}
+          },
+          "text": "Start"
+        },
+        {
+          "shape_type": "connector",
+          "type": "straight",
+          "start": {"x": 2.5, "y": 2.5},
+          "end": {"x": 4, "y": 2.5},
+          "formatting": {
+            "line": {"color": "#2c3e50", "width": 3}
+          }
+        },
+        {
+          "shape_type": "autoshape",
+          "type": "rectangle",
+          "position": {"x": 4, "y": 2},
+          "size": {"width": 1.5, "height": 1},
+          "formatting": {
+            "fill": {"type": "solid", "color": "#e74c3c"}
+          },
+          "text": "Process"
+        },
+        {
+          "shape_type": "connector",
+          "type": "elbow",
+          "start": {"x": 5.5, "y": 2.5},
+          "end": {"x": 7, "y": 3.5},
+          "formatting": {
+            "line": {"color": "#2c3e50", "width": 3, "dash_style": "dash"}
+          }
+        },
+        {
+          "shape_type": "autoshape",
+          "type": "diamond",
+          "position": {"x": 6.5, "y": 3.5},
+          "size": {"width": 1.5, "height": 1},
+          "formatting": {
+            "fill": {"type": "solid", "color": "#f39c12"}
+          },
+          "text": "Decision"
+        },
+        {
+          "shape_type": "freeform",
+          "points": [
+            {"x": 2, "y": 4.5},
+            {"x": 3, "y": 4},
+            {"x": 4, "y": 4.5},
+            {"x": 3.5, "y": 5.5},
+            {"x": 2.5, "y": 5.5}
+          ],
+          "closed": true,
+          "formatting": {
+            "fill": {"type": "solid", "color": "#9b59b6"},
+            "line": {"color": "#8e44ad", "width": 2}
+          }
+        }
+      ]
+    }
+  ]
+}

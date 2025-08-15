@@ -143,6 +143,10 @@ class SlideFactory:
         from .plugins.section_plugin import SectionSlidePlugin
         from .plugins.quote_plugin import QuoteSlidePlugin
         from .plugins.chart_plugin import ChartSlidePlugin
+        from .plugins.table_plugin import TableSlidePlugin
+        from .plugins.shapes_plugin import ShapesSlidePlugin
+        from .plugins.advanced_chart_plugin import AdvancedChartSlidePlugin
+        from .plugins.media_plugin import MediaSlidePlugin
         
         plugins = [
             TitleSlidePlugin(self.presentation, self.config),
@@ -150,7 +154,11 @@ class SlideFactory:
             BlankSlidePlugin(self.presentation, self.config),
             SectionSlidePlugin(self.presentation, self.config),
             QuoteSlidePlugin(self.presentation, self.config),
-            ChartSlidePlugin(self.presentation, self.config)
+            ChartSlidePlugin(self.presentation, self.config),
+            TableSlidePlugin(self.presentation, self.config),
+            ShapesSlidePlugin(self.presentation, self.config),
+            AdvancedChartSlidePlugin(self.presentation, self.config),
+            MediaSlidePlugin(self.presentation, self.config)
         ]
         
         for plugin in plugins:

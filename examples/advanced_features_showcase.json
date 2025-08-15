@@ -1,0 +1,319 @@
+{
+  "presentation": {
+    "title": "GenClip Advanced Features Showcase",
+    "author": "GenClip Team",
+    "description": "Comprehensive demonstration of all python-pptx features",
+    "config": {
+      "slide_size": "standard_4_3",
+      "default_transition": "fade",
+      "default_font": "Calibri"
+    }
+  },
+  "slides": [
+    {
+      "type": "title",
+      "title": {
+        "text": "GenClip Advanced Features",
+        "position": {"x": 1, "y": 2},
+        "formatting": {
+          "font_size": 44,
+          "font_name": "Arial Black",
+          "bold": true,
+          "color": "#2c3e50",
+          "alignment": "center"
+        }
+      },
+      "subtitle": {
+        "text": "Comprehensive python-pptx Feature Support",
+        "position": {"x": 1, "y": 3.5},
+        "formatting": {
+          "font_size": 24,
+          "color": "#34495e",
+          "alignment": "center",
+          "italic": true
+        }
+      },
+      "background": {
+        "gradient": {
+          "colors": ["#74b9ff", "#0984e3"]
+        }
+      },
+      "transition": {"type": "fade", "speed": "medium"}
+    },
+    {
+      "type": "table",
+      "title": {
+        "text": "Advanced Table Features",
+        "position": {"x": 1, "y": 0.5},
+        "formatting": {
+          "font_size": 32,
+          "bold": true,
+          "color": "#2d3436"
+        }
+      },
+      "table": {
+        "rows": 4,
+        "cols": 3,
+        "position": {"x": 1, "y": 1.5},
+        "size": {"width": 8, "height": 4},
+        "data": [
+          [
+            {"text": "Feature", "formatting": {"fill_color": "#74b9ff", "text": {"paragraphs": [{"text": "Feature", "alignment": "center", "runs": [{"text": "Feature", "bold": true, "color": "#ffffff"}]}]}}},
+            {"text": "Description", "formatting": {"fill_color": "#74b9ff", "text": {"paragraphs": [{"text": "Description", "alignment": "center", "runs": [{"text": "Description", "bold": true, "color": "#ffffff"}]}]}}},
+            {"text": "Status", "formatting": {"fill_color": "#74b9ff", "text": {"paragraphs": [{"text": "Status", "alignment": "center", "runs": [{"text": "Status", "bold": true, "color": "#ffffff"}]}]}}}
+          ],
+          ["Advanced Charts", "20+ chart types with full formatting", "✅ Complete"],
+          ["Shape Library", "AutoShapes, connectors, freeforms", "✅ Complete"],
+          ["Rich Text", "Paragraphs, runs, hyperlinks", "✅ Complete"]
+        ],
+        "formatting": {
+          "column_widths": [2.5, 4, 1.5],
+          "row_heights": [0.8, 1, 1, 1]
+        }
+      },
+      "background": {"color": "#f8f9fa"},
+      "transition": {"type": "push", "speed": "fast"}
+    },
+    {
+      "type": "advanced_chart",
+      "title": {
+        "text": "Comprehensive Chart Support",
+        "position": {"x": 1, "y": 0.5},
+        "formatting": {
+          "font_size": 28,
+          "bold": true,
+          "color": "#2d3436"
+        }
+      },
+      "chart": {
+        "type": "column_stacked",
+        "position": {"x": 1, "y": 1.5},
+        "size": {"width": 8, "height": 4.5},
+        "categories": ["Q1", "Q2", "Q3", "Q4"],
+        "series": [
+          {"name": "Revenue", "values": [100, 120, 140, 160]},
+          {"name": "Costs", "values": [60, 70, 80, 85]},
+          {"name": "Profit", "values": [40, 50, 60, 75]}
+        ],
+        "formatting": {
+          "title": "Quarterly Financial Performance",
+          "legend": {"enabled": true, "position": "right"},
+          "data_labels": {"enabled": true, "position": "center"}
+        }
+      },
+      "background": {"color": "#ffffff"},
+      "transition": {"type": "wipe", "speed": "medium"}
+    },
+    {
+      "type": "shapes",
+      "title": {
+        "text": "Advanced Shape Gallery",
+        "position": {"x": 1, "y": 0.5},
+        "formatting": {
+          "font_size": 28,
+          "bold": true,
+          "color": "#2d3436"
+        }
+      },
+      "shapes": [
+        {
+          "shape_type": "autoshape",
+          "type": "star_5",
+          "position": {"x": 1, "y": 2},
+          "size": {"width": 1.5, "height": 1.5},
+          "formatting": {
+            "fill": {"type": "solid", "color": "#f39c12"},
+            "line": {"color": "#e67e22", "width": 3}
+          },
+          "text": {
+            "paragraphs": [
+              {
+                "text": "★",
+                "alignment": "center",
+                "runs": [
+                  {"text": "★", "font_size": 36, "color": "#ffffff", "bold": true}
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "shape_type": "autoshape",
+          "type": "arrow_right",
+          "position": {"x": 3, "y": 2},
+          "size": {"width": 2, "height": 1},
+          "formatting": {
+            "fill": {"type": "gradient", "colors": ["#6c5ce7", "#a29bfe"]},
+            "line": {"color": "#5f3dc4", "width": 2}
+          }
+        },
+        {
+          "shape_type": "connector",
+          "type": "curved",
+          "start": {"x": 5.5, "y": 2.5},
+          "end": {"x": 7.5, "y": 3.5},
+          "formatting": {
+            "line": {"color": "#e17055", "width": 4, "dash_style": "dash"}
+          }
+        },
+        {
+          "shape_type": "freeform",
+          "points": [
+            {"x": 6, "y": 2},
+            {"x": 7, "y": 1.5},
+            {"x": 8, "y": 2},
+            {"x": 7.5, "y": 3},
+            {"x": 6.5, "y": 3}
+          ],
+          "closed": true,
+          "formatting": {
+            "fill": {"type": "solid", "color": "#00b894"},
+            "line": {"color": "#00a085", "width": 2}
+          }
+        }
+      ],
+      "background": {"color": "#f1f2f6"},
+      "transition": {"type": "split", "speed": "slow"}
+    },
+    {
+      "type": "media",
+      "title": {
+        "text": "Media Integration",
+        "position": {"x": 1, "y": 0.5},
+        "formatting": {
+          "font_size": 28,
+          "bold": true,
+          "color": "#2d3436"
+        }
+      },
+      "media": [
+        {
+          "type": "image",
+          "source": "https://picsum.photos/400/300?random=1",
+          "position": {"x": 1, "y": 1.5},
+          "size": {"width": 3.5, "height": 2.5},
+          "formatting": {
+            "line": {"color": "#636e72", "width": 3}
+          }
+        },
+        {
+          "type": "video",
+          "source": "sample_video.mp4",
+          "title": "Product Demo",
+          "position": {"x": 5, "y": 1.5},
+          "size": {"width": 3.5, "height": 2.5}
+        }
+      ],
+      "background": {"color": "#ddd"},
+      "transition": {"type": "reveal", "speed": "medium"}
+    },
+    {
+      "type": "content",
+      "title": {
+        "text": "Rich Text Formatting",
+        "position": {"x": 1, "y": 0.5},
+        "formatting": {
+          "font_size": 32,
+          "bold": true,
+          "color": "#2d3436"
+        }
+      },
+      "elements": [
+        {
+          "type": "textbox",
+          "text": "Advanced text formatting capabilities",
+          "position": {"x": 1, "y": 1.5},
+          "size": {"width": 8, "height": 4},
+          "formatting": {
+          "paragraphs": [
+            {
+              "runs": [
+                {"text": "Multi-format text: ", "font_size": 18, "color": "#2d3436"},
+                {"text": "Bold", "font_size": 18, "bold": true, "color": "#e74c3c"},
+                {"text": ", ", "font_size": 18, "color": "#2d3436"},
+                {"text": "Italic", "font_size": 18, "italic": true, "color": "#3498db"},
+                {"text": ", ", "font_size": 18, "color": "#2d3436"},
+                {"text": "Underlined", "font_size": 18, "underline": true, "color": "#9b59b6"}
+              ],
+              "alignment": "left",
+              "space_after": 12
+            },
+            {
+              "runs": [
+                {"text": "Hyperlinks: ", "font_size": 16, "color": "#2d3436"},
+                {"text": "Visit GenClip", "font_size": 16, "color": "#0984e3", "underline": true, "hyperlink": "https://github.com/genclip"}
+              ],
+              "alignment": "left",
+              "space_after": 12
+            },
+            {
+              "text": "• Bullet points with custom spacing",
+              "alignment": "left",
+              "runs": [{"text": "• Bullet points with custom spacing", "font_size": 16, "color": "#27ae60"}],
+              "space_after": 8
+            },
+            {
+              "text": "• Advanced paragraph controls",
+              "alignment": "left", 
+              "runs": [{"text": "• Advanced paragraph controls", "font_size": 16, "color": "#27ae60"}],
+              "space_after": 8
+            }
+          ],
+          "vertical_anchor": "top",
+          "margin_left": 0.2,
+          "margin_right": 0.2,
+          "margin_top": 0.2,
+          "margin_bottom": 0.2
+          }
+        }
+      ],
+      "background": {"color": "#f8f9fa"},
+      "transition": {"type": "wheel", "speed": "medium"}
+    },
+    {
+      "type": "blank",
+      "elements": [
+        {
+          "type": "textbox",
+          "text": "Thank You!",
+          "position": {"x": 2, "y": 2.5},
+          "size": {"width": 6, "height": 2},
+          "formatting": {
+            "paragraphs": [
+              {
+                "text": "Thank You!",
+                "alignment": "center",
+                "runs": [
+                  {"text": "Thank You!", "font_size": 48, "bold": true, "color": "#ffffff"}
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "textbox", 
+          "text": "GenClip now supports all major python-pptx features",
+          "position": {"x": 1, "y": 4.5},
+          "size": {"width": 8, "height": 1},
+          "formatting": {
+            "paragraphs": [
+              {
+                "text": "GenClip now supports all major python-pptx features",
+                "alignment": "center",
+                "runs": [
+                  {"text": "GenClip now supports all major python-pptx features", "font_size": 20, "color": "#ecf0f1"}
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "background": {
+        "gradient": {
+          "colors": ["#667eea", "#764ba2"]
+        }
+      },
+      "transition": {"type": "newsflash", "speed": "slow"}
+    }
+  ]
+}

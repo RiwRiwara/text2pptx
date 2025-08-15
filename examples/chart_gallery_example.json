@@ -1,0 +1,108 @@
+{
+  "presentation": {
+    "title": "Chart Gallery Showcase",
+    "author": "GenClip",
+    "description": "Demonstration of all supported chart types"
+  },
+  "slides": [
+    {
+      "type": "advanced_chart",
+      "title": {
+        "text": "Column Charts",
+        "formatting": {"font_size": 28, "bold": true}
+      },
+      "chart": {
+        "type": "column",
+        "categories": ["Jan", "Feb", "Mar", "Apr"],
+        "series": [
+          {"name": "Sales", "values": [100, 120, 140, 160]},
+          {"name": "Profit", "values": [20, 30, 35, 45]}
+        ],
+        "formatting": {
+          "title": "Monthly Performance",
+          "legend": {"enabled": true, "position": "bottom"}
+        }
+      }
+    },
+    {
+      "type": "advanced_chart",
+      "title": {
+        "text": "Pie Charts",
+        "formatting": {"font_size": 28, "bold": true}
+      },
+      "chart": {
+        "type": "pie",
+        "categories": ["Desktop", "Mobile", "Tablet"],
+        "series": [
+          {"name": "Usage", "values": [60, 30, 10]}
+        ],
+        "formatting": {
+          "title": "Device Usage Distribution",
+          "data_labels": {"enabled": true}
+        }
+      }
+    },
+    {
+      "type": "advanced_chart",
+      "title": {
+        "text": "Line Charts",
+        "formatting": {"font_size": 28, "bold": true}
+      },
+      "chart": {
+        "type": "line_markers",
+        "categories": ["Week 1", "Week 2", "Week 3", "Week 4"],
+        "series": [
+          {"name": "Target", "values": [100, 110, 120, 130]},
+          {"name": "Actual", "values": [95, 115, 125, 135]}
+        ],
+        "formatting": {
+          "title": "Weekly Progress Tracking",
+          "legend": {"enabled": true, "position": "top"}
+        }
+      }
+    },
+    {
+      "type": "advanced_chart",
+      "title": {
+        "text": "Area Charts",
+        "formatting": {"font_size": 28, "bold": true}
+      },
+      "chart": {
+        "type": "area_stacked",
+        "categories": ["Q1", "Q2", "Q3", "Q4"],
+        "series": [
+          {"name": "Product A", "values": [30, 35, 40, 45]},
+          {"name": "Product B", "values": [25, 30, 35, 40]},
+          {"name": "Product C", "values": [20, 25, 30, 35]}
+        ],
+        "formatting": {
+          "title": "Product Revenue by Quarter"
+        }
+      }
+    },
+    {
+      "type": "advanced_chart",
+      "title": {
+        "text": "Scatter Plot",
+        "formatting": {"font_size": 28, "bold": true}
+      },
+      "chart": {
+        "type": "scatter",
+        "series": [
+          {
+            "name": "Dataset 1",
+            "data": [
+              {"x": 10, "y": 20},
+              {"x": 15, "y": 25},
+              {"x": 20, "y": 30},
+              {"x": 25, "y": 35}
+            ]
+          }
+        ],
+        "formatting": {
+          "title": "Correlation Analysis"
+        }
+      }
+    }
+  ]
+}

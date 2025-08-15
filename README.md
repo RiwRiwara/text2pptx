@@ -79,12 +79,53 @@ poetry run flake8 src/
 
 ## Available Slide Types
 
+### Basic Slide Types
 - `title` - Title slides with customizable layouts
-- `content` - Content slides with bullet points
+- `content` - Content slides with bullet points and rich text
 - `section` - Section divider slides
 - `quote` - Quote slides with attribution
-- `chart` - Chart slides (bar, line, pie, column)
 - `blank` - Blank slides for custom content
+
+### Advanced Slide Types
+- `table` - Fully formatted tables with cell styling
+- `shapes` - AutoShapes, connectors, and freeform shapes
+- `advanced_chart` - 20+ chart types with comprehensive formatting
+- `media` - Image and video integration
+- `chart` - Basic chart slides (legacy support)
+
+## Advanced Features
+
+### 🎨 **Rich Text Formatting**
+- Multiple paragraphs with individual formatting
+- Text runs with different styles (bold, italic, underline)
+- Hyperlinks and color formatting
+- Advanced text alignment and spacing
+
+### 📊 **Comprehensive Charts**
+- Column, Bar, Line, Area, Pie charts
+- Scatter plots, Bubble charts, Radar charts
+- Stacked and 100% stacked variants
+- Legend positioning and data labels
+- Custom colors and formatting
+
+### 🔷 **Advanced Shapes**
+- 15+ AutoShape types (rectangles, stars, arrows, callouts)
+- Connectors (straight, elbow, curved)
+- Freeform shapes from custom points
+- Gradient and pattern fills
+- Custom line styles and shadows
+
+### 📋 **Tables**
+- Dynamic row/column sizing
+- Cell-level formatting and colors
+- Custom column widths and row heights
+- Rich text in table cells
+
+### 🖼️ **Media Integration**
+- Local and URL-based images
+- Video placeholders
+- Advanced image positioning and formatting
+- Background images and gradients
 
 ## JSON Schema
 
