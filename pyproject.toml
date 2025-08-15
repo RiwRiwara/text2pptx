@@ -4,20 +4,54 @@ version = "2.0.0"
 description = "Enhanced JSON PowerPoint Slide Generator with scalable architecture"
 authors = ["Your Name <your.email@example.com>"]
 readme = "README.md"
-packages = [{include = "genclip", from = "src"}]
+packages = [{ include = "genclip", from = "src" }]
 
 [tool.poetry.dependencies]
-python = "^3.8.1"
-python-pptx = "^0.6.21"
-requests = "^2.31.0"
+python = "^3.11"                       # modern, fast, widely supported
+python-pptx = "^1.0.2"                 # latest major (was 0.6.x)
+requests = "^2.32.4"                   # latest stable
+openai = "^1.99.9"                     # current as of Aug 2025
+azure-search-documents = "^11.5.3"     # latest Azure AI Search
+azure-identity = "^1.24.0"             # latest identity lib
+# ✅ Replace deprecated Computer Vision SDK with Image Analysis 4.0
+azure-ai-vision-imageanalysis = "^1.0.0"
+python-dotenv = "^1.1.1"              # latest
+numpy = "^2.0"                        # NumPy 2.x (supports Py 3.9–3.12)
+tiktoken = "^0.11.0"                  # latest tokeniser
+jsonschema = "^4.25.0"                # latest (needs Py ≥ 3.9)
+
+# Web Framework Dependencies
+fastapi = "^0.115.6"                  # modern async web framework
+uvicorn = {extras = ["standard"], version = "^0.34.0"}  # ASGI server
+jinja2 = "^3.1.4"                     # templating engine
+python-multipart = "^0.0.17"          # file upload support
+aiofiles = "^24.1.0"                  # async file operations
+
+# Session & Database
+sqlalchemy = "^2.0.36"                # ORM for session management
+alembic = "^1.14.0"                   # database migrations
+asyncpg = "^0.30.0"                   # async PostgreSQL driver
+redis = "^5.2.1"                      # session storage
+python-jose = {extras = ["cryptography"], version = "^3.3.0"}  # JWT tokens
+passlib = {extras = ["bcrypt"], version = "^1.7.4"}  # password hashing
+starlette = "^0.41.3"                 # session middleware
+itsdangerous = "^2.2.0"               # session signing
+pydantic-settings = "^2.8.0"          # settings management
+email-validator = "^2.2.0"            # email validation for pydantic
+greenlet = "^3.1.1"                   # async support for SQLAlchemy
+
+# Vector Database
+qdrant-client = "^1.12.1"             # vector database client
+sentence-transformers = "^3.3.1"      # local embeddings fallback
 
 [tool.poetry.group.dev.dependencies]
-pytest = "^7.0"
-black = "^23.0"
-flake8 = "^6.0"
+pytest = "^8.4.1"                     # latest                       :contentReference[oaicite:10]{index=10}
+black = "^25.1.0"                     # 2025 stable                  :contentReference[oaicite:11]{index=11}
+flake8 = "^7.3.0"                     # latest                       :contentReference[oaicite:12]{index=12}
 
 [tool.poetry.scripts]
 genclip = "genclip.main:main"
+genclip-web = "genclip.web.app:main"
 
 [build-system]
 requires = ["poetry-core"]
@@ -25,7 +59,7 @@ build-backend = "poetry.core.masonry.api"
 
 [tool.black]
 line-length = 88
-target-version = ['py38']
+target-version = ['py311']
 
 [tool.flake8]
 max-line-length = 88

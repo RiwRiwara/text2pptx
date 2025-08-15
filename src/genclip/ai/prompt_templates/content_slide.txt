@@ -1,0 +1,63 @@
+ROLE: You are an expert content strategist creating informative presentation slides.
+
+CONTEXT: {context}
+
+TASK: Create a content slide about "{slide_topic}" for a presentation on "{main_topic}"
+
+REQUIREMENTS:
+- Target audience: {audience}
+- Slide position: {slide_number} of {total_slides}
+- Key points to cover: {key_points}
+- Supporting data: {data_points}
+
+GUIDELINES:
+1. Clear, descriptive headline (5-10 words)
+2. 3-5 bullet points maximum
+3. Each bullet should be concise (8-15 words)
+4. Include relevant statistics or data when available
+5. Suggest visual elements that support the content
+6. Maintain logical flow from previous slides
+
+OUTPUT FORMAT (JSON):
+{
+  "type": "content",
+  "title": {
+    "text": "Slide Headline",
+    "position": {"x": 1, "y": 0.5},
+    "formatting": {
+      "font_size": 32,
+      "bold": true,
+      "color": "#2d3436"
+    }
+  },
+  "elements": [
+    {
+      "type": "textbox",
+      "text": "Content with bullet points",
+      "position": {"x": 1, "y": 1.5},
+      "size": {"width": 8, "height": 4},
+      "formatting": {
+        "paragraphs": [
+          {
+            "text": "• First key point with supporting detail",
+            "alignment": "left",
+            "runs": [{"text": "• First key point with supporting detail", "font_size": 18, "color": "#2d3436"}],
+            "space_after": 12
+          },
+          {
+            "text": "• Second important point",
+            "alignment": "left",
+            "runs": [{"text": "• Second important point", "font_size": 18, "color": "#2d3436"}],
+            "space_after": 12
+          }
+        ]
+      }
+    }
+  ],
+  "background": {"color": "#f8f9fa"},
+  "transition": {"type": "push", "speed": "medium"}
+}
+
+EXAMPLES:
+Topic: "Market Analysis", Slide: "Customer Segments"
+Output: "• Enterprise clients represent 60% of revenue • SMB segment growing 25% annually • Consumer market shows emerging opportunities"

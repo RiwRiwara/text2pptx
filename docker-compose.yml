@@ -1,0 +1,130 @@
+version: '3.8'
+
+services:
+  # PostgreSQL for session management and project data
+  postgres:
+    image: postgres:16-alpine
+    container_name: genclip-postgres
+    environment:
+      POSTGRES_DB: genclip
+      POSTGRES_USER: genclip
+      POSTGRES_PASSWORD: genclip_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U genclip"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis for session storage and caching
+  redis:
+    image: redis:7-alpine
+    container_name: genclip-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Qdrant vector database for RAG
+  qdrant:
+    image: qdrant/qdrant:v1.7.4
+    container_name: genclip-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    environment:
+      QDRANT__SERVICE__HTTP_PORT: 6333
+      QDRANT__SERVICE__GRPC_PORT: 6334
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # MinIO for file storage (alternative to cloud storage)
+  minio:
+    image: minio/minio:latest
+    container_name: genclip-minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    environment:
+      MINIO_ROOT_USER: genclip
+      MINIO_ROOT_PASSWORD: genclip_minio_password
+    command: server /data --console-address ":9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # GenClip Web Application
+  genclip-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: genclip-web
+    ports:
+      - "8000:8000"
+    environment:
+      # Database
+      DATABASE_URL: postgresql+asyncpg://genclip:genclip_password@postgres:5432/genclip
+      REDIS_URL: redis://redis:6379/0
+      
+      # Vector Database
+      QDRANT_HOST: qdrant
+      QDRANT_PORT: 6333
+      
+      # File Storage
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ACCESS_KEY: genclip
+      MINIO_SECRET_KEY: genclip_minio_password
+      
+      # App Settings
+      SECRET_KEY: your-secret-key-change-in-production
+      DEBUG: "true"
+      
+      # Azure AI (from .env file)
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT}
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY}
+      AZURE_OPENAI_DEPLOYMENT: ${AZURE_OPENAI_DEPLOYMENT}
+      AZURE_SEARCH_ENDPOINT: ${AZURE_SEARCH_ENDPOINT}
+      AZURE_SEARCH_API_KEY: ${AZURE_SEARCH_API_KEY}
+      AZURE_SEARCH_INDEX: ${AZURE_SEARCH_INDEX}
+    volumes:
+      - ./uploads:/app/uploads
+      - ./output:/app/output
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+  qdrant_data:
+  minio_data:
+
+networks:
+  default:
+    name: genclip-network

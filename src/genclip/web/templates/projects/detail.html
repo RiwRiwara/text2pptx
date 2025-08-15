@@ -1,0 +1,309 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.name }} - GenClip{% endblock %}
+
+{% block content %}
+<div x-data="projectDetail()" class="space-y-8">
+    <!-- Project Header -->
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <div class="flex justify-between items-start mb-4">
+            <div class="flex-1">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">{{ project.name }}</h1>
+                {% if project.description %}
+                <p class="text-gray-600 mb-4">{{ project.description }}</p>
+                {% endif %}
+                <div class="flex items-center space-x-4 text-sm text-gray-500">
+                    <span>
+                        <i class="fas fa-calendar mr-1"></i>
+                        Created {{ project.created_at.strftime('%b %d, %Y') }}
+                    </span>
+                    <span class="px-2 py-1 rounded-full 
+                        {% if project.status == 'completed' %}bg-green-100 text-green-800
+                        {% elif project.status == 'processing' %}bg-yellow-100 text-yellow-800
+                        {% else %}bg-gray-100 text-gray-800{% endif %}">
+                        {{ project.status.title() }}
+                    </span>
+                </div>
+            </div>
+            <div class="flex space-x-2">
+                <button @click="editMode = !editMode" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-200">
+                    <i class="fas fa-edit mr-2"></i>Edit
+                </button>
+                <button @click="generatePresentation()" :disabled="generating" 
+                        class="bg-primary text-white px-4 py-2 rounded-md hover:bg-blue-700 disabled:opacity-50">
+                    <i class="fas fa-magic mr-2"></i>
+                    <span x-text="generating ? 'Generating...' : 'Generate AI Presentation'"></span>
+                </button>
+                
+            </div>
+        </div>
+
+        <!-- Edit Form (Hidden by default) -->
+        <div x-show="editMode" x-transition class="border-t pt-4">
+            <form method="post" action="/projects/{{ project.id }}/update" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Project Name</label>
+                    <input type="text" name="name" value="{{ project.name }}" required
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                    <textarea name="description" rows="2"
+                              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">{{ project.description or '' }}</textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">AI Prompt</label>
+                    <textarea name="prompt" rows="3"
+                              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">{{ project.prompt or '' }}</textarea>
+                </div>
+                <div class="flex space-x-2">
+                    <button type="submit" class="bg-primary text-white px-4 py-2 rounded-md hover:bg-blue-700">
+                        Save Changes
+                    </button>
+                    <button type="button" @click="editMode = false" class="bg-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-400">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Resources Section -->
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-semibold text-gray-900">
+                <i class="fas fa-file-upload mr-2"></i>Resources
+            </h2>
+            <div class="flex space-x-2">
+                <input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx,.txt,.md,.jpg,.jpeg,.png,.gif,.ppt,.pptx,.json,.csv" 
+                       @change="uploadFiles($event)" class="hidden">
+                <button @click="$refs.fileInput.click()" class="bg-secondary text-white px-4 py-2 rounded-md hover:bg-pink-700">
+                    <i class="fas fa-plus mr-2"></i>Upload Files
+                </button>
+            </div>
+        </div>
+
+        {% if resources %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {% for resource in resources %}
+            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-file text-gray-400 mr-2"></i>
+                            <span class="text-sm font-medium text-gray-900 truncate">
+                                {{ resource.original_filename }}
+                            </span>
+                        </div>
+                        <div class="text-xs text-gray-500 space-y-1">
+                            <div>{{ (resource.file_size / 1024 / 1024) | round(2) }} MB</div>
+                            <div>{{ resource.created_at.strftime('%b %d, %Y') }}</div>
+                            {% if resource.processed %}
+                            <div class="text-green-600">
+                                <i class="fas fa-check-circle mr-1"></i>Processed
+                            </div>
+                            {% else %}
+                            <div class="text-yellow-600">
+                                <i class="fas fa-clock mr-1"></i>Pending
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <button @click="deleteResource('{{ resource.id }}')" 
+                            class="text-red-600 hover:text-red-800 ml-2">
+                        <i class="fas fa-trash text-sm"></i>
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-8">
+            <i class="fas fa-cloud-upload-alt text-4xl text-gray-300 mb-4"></i>
+            <p class="text-gray-600 mb-4">No resources uploaded yet</p>
+            <p class="text-sm text-gray-500 mb-4">Upload documents, images, and data to enhance AI generation</p>
+            <button @click="$refs.fileInput.click()" class="bg-secondary text-white px-4 py-2 rounded-md hover:bg-pink-700">
+                <i class="fas fa-plus mr-2"></i>Upload First Resource
+            </button>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Presentations Section -->
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <h2 class="text-xl font-semibold text-gray-900 mb-6">
+            <i class="fas fa-presentation-screen mr-2"></i>Generated Presentations
+        </h2>
+
+        <!-- API Key Warning -->
+        <div class="mb-6 bg-yellow-50 border border-yellow-200 rounded-md p-4">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-exclamation-triangle text-yellow-400"></i>
+                </div>
+                <div class="ml-3">
+                    <h3 class="text-sm font-medium text-yellow-800">Azure API Keys Required</h3>
+                    <div class="mt-2 text-sm text-yellow-700">
+                        <p>To use AI generation, please configure your Azure OpenAI credentials in the <code>.env</code> file:</p>
+                        <ul class="list-disc list-inside mt-2">
+                            <li><code>AZURE_OPENAI_ENDPOINT</code></li>
+                            <li><code>AZURE_OPENAI_API_KEY</code></li>
+                            <li><code>AZURE_OPENAI_DEPLOYMENT</code></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if presentations %}
+        <div class="space-y-4">
+            {% for presentation in presentations %}
+            <div class="border border-gray-200 rounded-lg p-4">
+                <div class="flex justify-between items-start">
+                    <div class="flex-1">
+                        <h3 class="font-medium text-gray-900 mb-2">{{ presentation.title }}</h3>
+                        <div class="text-sm text-gray-500 space-y-1">
+                            <div>
+                                <i class="fas fa-calendar mr-1"></i>
+                                {{ presentation.created_at.strftime('%b %d, %Y at %I:%M %p') }}
+                            </div>
+                            {% if presentation.generation_params.prompt %}
+                            <div class="italic">
+                                "{{ presentation.generation_params.prompt[:100] }}{% if presentation.generation_params.prompt|length > 100 %}...{% endif %}"
+                            </div>
+                            {% endif %}
+                            {% if presentation.json_data.error %}
+                            <div class="text-red-600 bg-red-50 p-2 rounded mt-2">
+                                <i class="fas fa-exclamation-circle mr-1"></i>
+                                {{ presentation.json_data.error }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="flex space-x-2">
+                        {% if presentation.pptx_path %}
+                        <a href="/api/download/{{ presentation.id }}" 
+                           class="bg-green-600 text-white px-3 py-1 rounded text-sm hover:bg-green-700">
+                            <i class="fas fa-download mr-1"></i>Download
+                        </a>
+                        {% elif presentation.json_data.error %}
+                        <span class="bg-red-100 text-red-800 px-3 py-1 rounded text-sm">
+                            <i class="fas fa-exclamation-circle mr-1"></i>Error
+                        </span>
+                        {% else %}
+                        <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded text-sm">
+                            <i class="fas fa-spinner fa-spin mr-1"></i>Processing
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-8">
+            <i class="fas fa-presentation-screen text-4xl text-gray-300 mb-4"></i>
+            <p class="text-gray-600 mb-4">No presentations generated yet</p>
+            <button @click="generatePresentation()" class="bg-primary text-white px-4 py-2 rounded-md hover:bg-blue-700">
+                <i class="fas fa-magic mr-2"></i>Generate First Presentation
+            </button>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function projectDetail() {
+    return {
+        editMode: false,
+        generating: false,
+        
+        async uploadFiles(event) {
+            const files = event.target.files;
+            if (!files.length) return;
+            
+            for (let file of files) {
+                const formData = new FormData();
+                formData.append('file', file);
+                
+                try {
+                    const response = await fetch(`/uploads/{{ project.id }}`, {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    if (response.ok) {
+                        location.reload(); // Refresh to show uploaded file
+                    } else {
+                        const error = await response.json();
+                        alert(`Upload failed: ${error.error}`);
+                    }
+                } catch (error) {
+                    alert(`Upload failed: ${error.message}`);
+                }
+            }
+        },
+        
+        async deleteResource(resourceId) {
+            if (!confirm('Are you sure you want to delete this resource?')) return;
+            
+            try {
+                const response = await fetch(`/uploads/{{ project.id }}/${resourceId}`, {
+                    method: 'DELETE'
+                });
+                
+                if (response.ok) {
+                    location.reload();
+                } else {
+                    alert('Delete failed');
+                }
+            } catch (error) {
+                alert(`Delete failed: ${error.message}`);
+            }
+        },
+        
+        async generatePresentation() {
+            const prompt = `{{ project.prompt or '' }}`.trim();
+            if (!prompt) {
+                alert('Please add an AI prompt to your project first');
+                return;
+            }
+            
+            this.generating = true;
+            
+            try {
+                const response = await fetch('/api/generate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        project_id: '{{ project.id }}',
+                        prompt: prompt,
+                        audience: 'general',
+                        style: 'professional',
+                        slide_count: 5,
+                        use_rag: true
+                    })
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    alert('Presentation generation started! Check back in a few minutes.');
+                    location.reload();
+                } else {
+                    const error = await response.json();
+                    alert(`Generation failed: ${error.detail}`);
+                }
+            } catch (error) {
+                alert(`Generation failed: ${error.message}`);
+            } finally {
+                this.generating = false;
+            }
+        }
+    }
+}
+</script>
+{% endblock %}

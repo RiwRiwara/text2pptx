@@ -1,0 +1,84 @@
+# Development Docker Compose - databases only
+version: '3.8'
+
+services:
+  # PostgreSQL for session management and project data
+  postgres:
+    image: postgres:16-alpine
+    container_name: genclip-postgres-dev
+    environment:
+      POSTGRES_DB: genclip
+      POSTGRES_USER: genclip
+      POSTGRES_PASSWORD: genclip_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_dev:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U genclip"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis for session storage and caching
+  redis:
+    image: redis:7-alpine
+    container_name: genclip-redis-dev
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data_dev:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Qdrant vector database for RAG
+  qdrant:
+    image: qdrant/qdrant:v1.7.4
+    container_name: genclip-qdrant-dev
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data_dev:/qdrant/storage
+    environment:
+      QDRANT__SERVICE__HTTP_PORT: 6333
+      QDRANT__SERVICE__GRPC_PORT: 6334
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # MinIO for file storage (optional)
+  minio:
+    image: minio/minio:latest
+    container_name: genclip-minio-dev
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data_dev:/data
+    environment:
+      MINIO_ROOT_USER: genclip
+      MINIO_ROOT_PASSWORD: genclip_minio_password
+    command: server /data --console-address ":9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data_dev:
+  redis_data_dev:
+  qdrant_data_dev:
+  minio_data_dev:
+
+networks:
+  default:
+    name: genclip-dev-network

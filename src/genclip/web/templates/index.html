@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}GenClip - AI Presentation Generator{% endblock %}
+
+{% block content %}
+<div class="text-center">
+    <!-- Hero Section -->
+    <div class="max-w-4xl mx-auto">
+        <div class="mb-8">
+            <i class="fas fa-magic text-6xl text-primary mb-4"></i>
+            <h1 class="text-4xl font-bold text-gray-900 mb-4">
+                AI-Powered Presentation Generator
+            </h1>
+            <p class="text-xl text-gray-600 mb-8">
+                Transform your ideas into professional presentations with the power of AI and RAG technology
+            </p>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <i class="fas fa-robot text-3xl text-primary mb-4"></i>
+                <h3 class="text-lg font-semibold mb-2">AI-Powered Generation</h3>
+                <p class="text-gray-600">Generate presentations from natural language prompts using GPT-4</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <i class="fas fa-search text-3xl text-secondary mb-4"></i>
+                <h3 class="text-lg font-semibold mb-2">RAG Integration</h3>
+                <p class="text-gray-600">Upload resources and let AI use them for context-aware content</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <i class="fas fa-project-diagram text-3xl text-accent mb-4"></i>
+                <h3 class="text-lg font-semibold mb-2">Project Management</h3>
+                <p class="text-gray-600">Organize your presentations in projects with resource management</p>
+            </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="space-x-4">
+            {% if request.session.get('user_id') %}
+                <a href="/projects" class="bg-primary text-white px-8 py-3 rounded-lg text-lg font-medium hover:bg-blue-700 inline-flex items-center">
+                    <i class="fas fa-folder mr-2"></i>
+                    Go to Projects
+                </a>
+                <a href="/projects/new" class="bg-secondary text-white px-8 py-3 rounded-lg text-lg font-medium hover:bg-pink-700 inline-flex items-center">
+                    <i class="fas fa-plus mr-2"></i>
+                    New Project
+                </a>
+            {% else %}
+                <a href="/auth/register" class="bg-primary text-white px-8 py-3 rounded-lg text-lg font-medium hover:bg-blue-700 inline-flex items-center">
+                    <i class="fas fa-rocket mr-2"></i>
+                    Get Started
+                </a>
+                <a href="/auth/login" class="bg-gray-600 text-white px-8 py-3 rounded-lg text-lg font-medium hover:bg-gray-700 inline-flex items-center">
+                    <i class="fas fa-sign-in-alt mr-2"></i>
+                    Login
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Demo Section -->
+    <div class="mt-16 max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-gray-900 mb-8">How It Works</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="text-center">
+                <div class="bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="font-bold">1</span>
+                </div>
+                <h3 class="font-semibold mb-2">Create Project</h3>
+                <p class="text-gray-600 text-sm">Start a new project and describe your presentation topic</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="bg-secondary text-white w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="font-bold">2</span>
+                </div>
+                <h3 class="font-semibold mb-2">Upload Resources</h3>
+                <p class="text-gray-600 text-sm">Add documents, images, and data for AI context</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="bg-accent text-white w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="font-bold">3</span>
+                </div>
+                <h3 class="font-semibold mb-2">AI Generation</h3>
+                <p class="text-gray-600 text-sm">Let AI create professional slides with your content</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="bg-green-600 text-white w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="font-bold">4</span>
+                </div>
+                <h3 class="font-semibold mb-2">Download PPTX</h3>
+                <p class="text-gray-600 text-sm">Get your ready-to-use PowerPoint presentation</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Example Prompts -->
+    <div class="mt-16 max-w-4xl mx-auto text-left">
+        <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Example Prompts</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="font-semibold text-primary mb-3">Business</h3>
+                <ul class="space-y-2 text-gray-700">
+                    <li>"Q4 financial results for executives"</li>
+                    <li>"Product roadmap 2024 with milestones"</li>
+                    <li>"Marketing strategy for new product launch"</li>
+                </ul>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="font-semibold text-secondary mb-3">Education</h3>
+                <ul class="space-y-2 text-gray-700">
+                    <li>"Introduction to machine learning basics"</li>
+                    <li>"Climate change causes and solutions"</li>
+                    <li>"History of artificial intelligence"</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
