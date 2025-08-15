@@ -1,0 +1,322 @@
+{% extends "../base.html" %}
+
+{% block title %}Edit Slide Content - GenClip{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="mb-8">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Edit Slide Content</h1>
+                <p class="text-gray-600 mt-2">{{ content.title }}</p>
+            </div>
+            <div class="flex space-x-4">
+                <a href="/projects/{{ content.project_id }}" 
+                   class="px-4 py-2 text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+                    Back to Project
+                </a>
+                <button id="saveBtn" 
+                        class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                    Save Changes
+                </button>
+                <button id="approveBtn" 
+                        class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+                    Approve & Generate
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Badge -->
+    <div class="mb-6">
+        <span id="statusBadge" class="px-3 py-1 rounded-full text-sm font-medium
+            {% if content.status == 'draft' %}bg-yellow-100 text-yellow-800
+            {% elif content.status == 'approved' %}bg-green-100 text-green-800
+            {% elif content.status == 'generating' %}bg-blue-100 text-blue-800
+            {% else %}bg-gray-100 text-gray-800{% endif %}">
+            {{ content.status|title }}
+        </span>
+    </div>
+
+    <!-- Slides Editor -->
+    <div class="space-y-6" id="slidesContainer">
+        {% for slide in content.content_data.slides %}
+        <div class="bg-white border border-gray-200 rounded-lg p-6 slide-editor" data-slide-id="{{ slide.id }}">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-gray-900">Slide {{ slide.id }}</h3>
+                <div class="flex space-x-2">
+                    <select class="layout-select px-3 py-1 border border-gray-300 rounded text-sm">
+                        <option value="title_and_content" {% if slide.layout == 'title_and_content' %}selected{% endif %}>Title & Content</option>
+                        <option value="title_only" {% if slide.layout == 'title_only' %}selected{% endif %}>Title Only</option>
+                        <option value="content_only" {% if slide.layout == 'content_only' %}selected{% endif %}>Content Only</option>
+                        <option value="two_column" {% if slide.layout == 'two_column' %}selected{% endif %}>Two Column</option>
+                    </select>
+                    <button class="delete-slide text-red-600 hover:text-red-800 p-1">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Slide Title -->
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Title</label>
+                <input type="text" 
+                       class="slide-title w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                       value="{{ slide.title }}"
+                       placeholder="Enter slide title">
+            </div>
+
+            <!-- Slide Content -->
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Content</label>
+                <textarea class="slide-content w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          rows="4"
+                          placeholder="Enter slide content">{{ slide.content }}</textarea>
+            </div>
+
+            <!-- Bullet Points -->
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Bullet Points</label>
+                <div class="bullet-points-container space-y-2">
+                    {% for point in slide.bullet_points %}
+                    <div class="flex items-center space-x-2 bullet-point">
+                        <input type="text" 
+                               class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                               value="{{ point }}"
+                               placeholder="Enter bullet point">
+                        <button class="remove-bullet text-red-600 hover:text-red-800 p-1">
+                            <i class="fas fa-minus-circle"></i>
+                        </button>
+                    </div>
+                    {% endfor %}
+                </div>
+                <button class="add-bullet mt-2 text-blue-600 hover:text-blue-800 text-sm">
+                    <i class="fas fa-plus-circle mr-1"></i> Add Bullet Point
+                </button>
+            </div>
+
+            <!-- Speaker Notes -->
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Speaker Notes</label>
+                <textarea class="slide-notes w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          rows="3"
+                          placeholder="Enter speaker notes">{{ slide.notes }}</textarea>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Add Slide Button -->
+    <div class="mt-6 text-center">
+        <button id="addSlideBtn" 
+                class="px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors">
+            <i class="fas fa-plus mr-2"></i> Add New Slide
+        </button>
+    </div>
+
+    <!-- Generation Parameters -->
+    <div class="mt-8 bg-gray-50 rounded-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">Generation Parameters</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div>
+                <span class="font-medium text-gray-700">Original Prompt:</span>
+                <p class="text-gray-600 mt-1">{{ content.content_data.generation_params.prompt }}</p>
+            </div>
+            <div>
+                <span class="font-medium text-gray-700">Slide Count:</span>
+                <p class="text-gray-600 mt-1">{{ content.content_data.generation_params.slide_count }}</p>
+            </div>
+            <div>
+                <span class="font-medium text-gray-700">Resources Used:</span>
+                <p class="text-gray-600 mt-1">
+                    {% if content.content_data.resources_used %}
+                        {{ content.content_data.resources_used|join(', ') }}
+                    {% else %}
+                        None
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const contentId = '{{ content.id }}';
+    let slideCounter = {{ content.content_data.slides|length }};
+
+    // Save changes
+    document.getElementById('saveBtn').addEventListener('click', async function() {
+        const contentData = collectSlideData();
+        await saveContent(contentData);
+    });
+
+    // Approve and generate
+    document.getElementById('approveBtn').addEventListener('click', async function() {
+        const contentData = collectSlideData();
+        await saveContent(contentData);
+        await approveContent();
+    });
+
+    // Add new slide
+    document.getElementById('addSlideBtn').addEventListener('click', function() {
+        slideCounter++;
+        addNewSlide(slideCounter);
+    });
+
+    // Event delegation for dynamic elements
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('delete-slide') || e.target.closest('.delete-slide')) {
+            e.target.closest('.slide-editor').remove();
+        }
+        
+        if (e.target.classList.contains('add-bullet') || e.target.closest('.add-bullet')) {
+            const container = e.target.closest('.slide-editor').querySelector('.bullet-points-container');
+            addBulletPoint(container);
+        }
+        
+        if (e.target.classList.contains('remove-bullet') || e.target.closest('.remove-bullet')) {
+            e.target.closest('.bullet-point').remove();
+        }
+    });
+
+    function collectSlideData() {
+        const slides = [];
+        document.querySelectorAll('.slide-editor').forEach((slideEl, index) => {
+            const bulletPoints = [];
+            slideEl.querySelectorAll('.bullet-point input').forEach(input => {
+                if (input.value.trim()) {
+                    bulletPoints.push(input.value.trim());
+                }
+            });
+
+            slides.push({
+                id: index + 1,
+                title: slideEl.querySelector('.slide-title').value,
+                content: slideEl.querySelector('.slide-content').value,
+                bullet_points: bulletPoints,
+                notes: slideEl.querySelector('.slide-notes').value,
+                layout: slideEl.querySelector('.layout-select').value
+            });
+        });
+
+        return {
+            title: '{{ content.title }}',
+            slides: slides,
+            resources_used: {{ content.content_data.resources_used|tojson }},
+            generation_params: {{ content.content_data.generation_params|tojson }}
+        };
+    }
+
+    async function saveContent(contentData) {
+        try {
+            const response = await fetch(`/content/content/${contentId}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ content_data: contentData })
+            });
+
+            if (response.ok) {
+                showNotification('Content saved successfully!', 'success');
+            } else {
+                showNotification('Failed to save content', 'error');
+            }
+        } catch (error) {
+            showNotification('Error saving content', 'error');
+        }
+    }
+
+    async function approveContent() {
+        try {
+            const response = await fetch(`/content/content/${contentId}/approve`, {
+                method: 'POST'
+            });
+
+            if (response.ok) {
+                document.getElementById('statusBadge').className = 'px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800';
+                document.getElementById('statusBadge').textContent = 'Approved';
+                showNotification('Content approved! Presentation generation started.', 'success');
+                
+                // Redirect to project page after a delay
+                setTimeout(() => {
+                    window.location.href = '/projects/{{ content.project_id }}';
+                }, 2000);
+            } else {
+                showNotification('Failed to approve content', 'error');
+            }
+        } catch (error) {
+            showNotification('Error approving content', 'error');
+        }
+    }
+
+    function addNewSlide(slideId) {
+        const slideHtml = `
+            <div class="bg-white border border-gray-200 rounded-lg p-6 slide-editor" data-slide-id="${slideId}">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Slide ${slideId}</h3>
+                    <div class="flex space-x-2">
+                        <select class="layout-select px-3 py-1 border border-gray-300 rounded text-sm">
+                            <option value="title_and_content">Title & Content</option>
+                            <option value="title_only">Title Only</option>
+                            <option value="content_only">Content Only</option>
+                            <option value="two_column">Two Column</option>
+                        </select>
+                        <button class="delete-slide text-red-600 hover:text-red-800 p-1">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Title</label>
+                    <input type="text" class="slide-title w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter slide title">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Content</label>
+                    <textarea class="slide-content w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" rows="4" placeholder="Enter slide content"></textarea>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Bullet Points</label>
+                    <div class="bullet-points-container space-y-2"></div>
+                    <button class="add-bullet mt-2 text-blue-600 hover:text-blue-800 text-sm">
+                        <i class="fas fa-plus-circle mr-1"></i> Add Bullet Point
+                    </button>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Speaker Notes</label>
+                    <textarea class="slide-notes w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" rows="3" placeholder="Enter speaker notes"></textarea>
+                </div>
+            </div>
+        `;
+        document.getElementById('slidesContainer').insertAdjacentHTML('beforeend', slideHtml);
+    }
+
+    function addBulletPoint(container) {
+        const bulletHtml = `
+            <div class="flex items-center space-x-2 bullet-point">
+                <input type="text" class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter bullet point">
+                <button class="remove-bullet text-red-600 hover:text-red-800 p-1">
+                    <i class="fas fa-minus-circle"></i>
+                </button>
+            </div>
+        `;
+        container.insertAdjacentHTML('beforeend', bulletHtml);
+    }
+
+    function showNotification(message, type) {
+        const notification = document.createElement('div');
+        notification.className = `fixed top-4 right-4 px-6 py-3 rounded-lg text-white z-50 ${
+            type === 'success' ? 'bg-green-500' : 'bg-red-500'
+        }`;
+        notification.textContent = message;
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+            notification.remove();
+        }, 3000);
+    }
+});
+</script>
+{% endblock %}

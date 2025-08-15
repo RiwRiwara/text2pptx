@@ -64,6 +64,7 @@ class Project(Base):
     user = relationship("User", back_populates="projects")
     resources = relationship("Resource", back_populates="project", cascade="all, delete-orphan")
     presentations = relationship("Presentation", back_populates="project", cascade="all, delete-orphan")
+    slide_contents = relationship("SlideContent", back_populates="project", cascade="all, delete-orphan")
 
 
 class Resource(Base):
@@ -83,6 +84,23 @@ class Resource(Base):
     
     # Relationships
     project = relationship("Project", back_populates="resources")
+
+
+class SlideContent(Base):
+    """Slide content model for preview and editing"""
+    __tablename__ = "slide_contents"
+    
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    project_id = Column(UUID(as_uuid=True), ForeignKey("projects.id"), nullable=False)
+    title = Column(String(255), nullable=False)
+    content_data = Column(JSONB, nullable=False)  # Generated slide content structure
+    status = Column(String(50), default="draft")  # draft, approved, generating
+    generation_prompt = Column(Text)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    
+    # Relationships
+    project = relationship("Project", back_populates="slide_contents")
 
 
 class Presentation(Base):

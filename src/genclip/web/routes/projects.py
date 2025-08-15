@@ -9,7 +9,7 @@ from sqlalchemy import select, desc
 from typing import Optional
 import uuid
 
-from ..database import get_db, Project, Resource, Presentation
+from ..database import get_db, Project, Resource, Presentation, SlideContent
 from .auth import get_current_user
 
 router = APIRouter()
@@ -96,13 +96,21 @@ async def project_detail(
     )
     presentations = presentations_result.scalars().all()
     
+    # Get slide contents
+    slide_contents_result = await db.execute(
+        select(SlideContent).where(SlideContent.project_id == project.id)
+        .order_by(desc(SlideContent.created_at))
+    )
+    slide_contents = slide_contents_result.scalars().all()
+    
     return templates.TemplateResponse(
         "projects/detail.html",
         {
             "request": request,
             "project": project,
             "resources": resources,
-            "presentations": presentations
+            "presentations": presentations,
+            "slide_contents": slide_contents
         }
     )
 

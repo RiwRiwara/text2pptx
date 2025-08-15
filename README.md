@@ -4,10 +4,19 @@ A powerful Python tool that generates professional PowerPoint presentations from
 
 ## Features
 
+### 🌐 Web Interface
+- **Project Management**: Create and organize presentation projects with descriptions
+- **File Upload System**: Upload documents, images, and data for RAG-enhanced generation
+- **Content Preview & Editing**: Generate slide content with AI, then edit before final presentation
+- **Real-time Generation**: Watch presentations being created with live status updates
+- **User Authentication**: Secure user accounts and project isolation
+- **Download Management**: Access and download all generated presentations
+
 ### 🤖 AI-Powered Generation
 - **Azure OpenAI Integration**: GPT-4 powered content generation
-- **RAG Support**: Retrieval-Augmented Generation with Azure Cognitive Search
+- **RAG Support**: Retrieval-Augmented Generation with uploaded documents
 - **Smart Prompts**: Specialized templates for different slide types
+- **Content Engine**: Intelligent slide structure and content generation
 - **Auto-Schema**: AI-to-JSON conversion with validation
 
 ### 🎨 Rich Slide Creation
@@ -22,6 +31,7 @@ A powerful Python tool that generates professional PowerPoint presentations from
 - **Slide Transitions**: Fade, push, wipe, split, and many more effects
 - **Image Support**: Local files, URLs, and CDN integration
 - **Schema Validation**: Robust JSON validation and error correction
+- **Database Integration**: PostgreSQL with async SQLAlchemy
 
 ## Installation
 
@@ -61,7 +71,23 @@ AZURE_SEARCH_INDEX=presentations
 
 ## Quick Start
 
-### AI-Powered Generation
+### Web Interface (Recommended)
+
+```bash
+# Start the web application
+poetry run uvicorn genclip.web.app:app --host 0.0.0.0 --port 8000 --reload
+
+# Open browser to http://localhost:8000
+```
+
+**Features:**
+- **Project Management**: Create and organize presentation projects
+- **File Upload**: Upload documents, images, and data for RAG-enhanced generation
+- **Content Preview & Editing**: Generate slide content with AI, then edit before final presentation
+- **Real-time Generation**: Watch presentations being created in real-time
+- **Download Management**: Access all generated presentations
+
+### AI-Powered Generation (CLI)
 
 ```bash
 # Generate from AI prompt

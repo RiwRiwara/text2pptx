@@ -9,7 +9,7 @@ from fastapi.templating import Jinja2Templates
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 
-from .routes import auth, projects, api, uploads
+from .routes import auth, projects, api, uploads, content
 from .database import init_db
 from .config import get_settings
 
@@ -50,6 +50,7 @@ templates = Jinja2Templates(directory="src/genclip/web/templates")
 app.include_router(auth.router, prefix="/auth", tags=["Authentication"])
 app.include_router(projects.router, prefix="/projects", tags=["Projects"])
 app.include_router(uploads.router, prefix="/uploads", tags=["Uploads"])
+app.include_router(content.router, prefix="/content", tags=["Content"])
 app.include_router(api.router, prefix="/api", tags=["API"])
 
 @app.on_event("startup")
