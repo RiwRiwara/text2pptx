@@ -1,0 +1,383 @@
+{
+  "presentation": {
+    "title": "Advanced JSON Slide Generator",
+    "author": "Enhanced Python OOP System",
+    "description": "Comprehensive presentation showcasing all slide types and features",
+    "version": "2.0",
+    "theme": "professional"
+  },
+  "slides": [
+    {
+      "type": "title",
+      "title": {
+        "text": "Advanced JSON Slide Generator",
+        "formatting": {
+          "font_size": 40,
+          "font_name": "Calibri",
+          "bold": true,
+          "color": "#1f4e79",
+          "alignment": "center",
+          "line_spacing": 1.2
+        }
+      },
+      "subtitle": {
+        "text": "Object-Oriented Design • Multiple Slide Types • Enhanced Features\nPowered by Python & python-pptx",
+        "formatting": {
+          "font_size": 20,
+          "font_name": "Calibri",
+          "italic": true,
+          "color": "#666666",
+          "alignment": "center"
+        }
+      }
+    },
+    {
+      "type": "section",
+      "title": {
+        "text": "Part I: Core Features",
+        "formatting": {
+          "font_size": 32,
+          "bold": true,
+          "color": "#ffffff"
+        }
+      },
+      "subtitle": {
+        "text": "Exploring the enhanced capabilities",
+        "formatting": {
+          "font_size": 18,
+          "color": "#ffffff"
+        }
+      }
+    },
+    {
+      "type": "content",
+      "title": {
+        "text": "Enhanced OOP Architecture",
+        "formatting": {
+          "font_size": 28,
+          "bold": true,
+          "color": "#1f4e79"
+        }
+      },
+      "content": [
+        {
+          "text": "Builder Pattern Implementation",
+          "level": 0,
+          "formatting": {
+            "font_size": 18,
+            "bold": true,
+            "color": "#2c5aa0"
+          }
+        },
+        {
+          "text": "Separate builders for each slide type",
+          "level": 1,
+          "formatting": {
+            "font_size": 16,
+            "color": "#333333"
+          }
+        },
+        {
+          "text": "Extensible architecture for custom slides",
+          "level": 1,
+          "formatting": {
+            "font_size": 16,
+            "color": "#333333"
+          }
+        },
+        {
+          "text": "Factory Pattern for Elements",
+          "level": 0,
+          "formatting": {
+            "font_size": 18,
+            "bold": true,
+            "color": "#2c5aa0"
+          }
+        },
+        {
+          "text": "Centralized element creation and management",
+          "level": 1,
+          "formatting": {
+            "font_size": 16,
+            "color": "#333333"
+          }
+        },
+        {
+          "text": "Enhanced Formatting System",
+          "level": 0,
+          "formatting": {
+            "font_size": 18,
+            "bold": true,
+            "color": "#2c5aa0"
+          }
+        },
+        {
+          "text": "Font names, line spacing, margins",
+          "level": 1,
+          "formatting": {
+            "font_size": 16,
+            "color": "#333333"
+          }
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "quote": {
+        "text": "Good design is obvious. Great design is transparent.",
+        "formatting": {
+          "font_size": 28,
+          "font_name": "Georgia",
+          "italic": true,
+          "color": "#2c5aa0"
+        }
+      },
+      "author": {
+        "text": "Joe Sparano",
+        "formatting": {
+          "font_size": 18,
+          "color": "#666666"
+        }
+      }
+    },
+    {
+      "type": "blank",
+      "elements": [
+        {
+          "type": "textbox",
+          "position": {"x": 1, "y": 0.5},
+          "size": {"width": 8, "height": 1},
+          "content": [
+            {
+              "text": "Custom Layout Example",
+              "formatting": {
+                "font_size": 28,
+                "bold": true,
+                "color": "#1f4e79",
+                "alignment": "center"
+              }
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "position": {"x": 1, "y": 2},
+          "size": {"width": 3, "height": 2},
+          "shape_type": "rounded_rectangle",
+          "fill_color": "#4472c4",
+          "line_color": "#2c5aa0",
+          "line_width": 3,
+          "text": {
+            "content": "Enhanced Shape\nwith Styling",
+            "formatting": {
+              "font_size": 18,
+              "bold": true,
+              "color": "#ffffff",
+              "alignment": "center"
+            }
+          }
+        },
+        {
+          "type": "line",
+          "start": {"x": 4.5, "y": 3},
+          "end": {"x": 5.5, "y": 3},
+          "color": "#e74c3c",
+          "width": 4
+        },
+        {
+          "type": "textbox",
+          "position": {"x": 5, "y": 2},
+          "size": {"width": 3.5, "height": 3},
+          "content": [
+            {
+              "text": "Flexible Positioning:",
+              "formatting": {
+                "font_size": 16,
+                "bold": true,
+                "color": "#1f4e79"
+              }
+            },
+            {
+              "text": "• Precise positioning with inches",
+              "formatting": {
+                "font_size": 14,
+                "color": "#333333"
+              }
+            },
+            {
+              "text": "• Custom colors and fonts",
+              "formatting": {
+                "font_size": 14,
+                "color": "#e74c3c"
+              }
+            },
+            {
+              "text": "• Multiple text elements",
+              "formatting": {
+                "font_size": 14,
+                "color": "#27ae60",
+                "italic": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "blank",
+      "elements": [
+        {
+          "type": "textbox",
+          "position": {"x": 1, "y": 0.5},
+          "size": {"width": 8, "height": 1},
+          "content": [
+            {
+              "text": "Data Table Example",
+              "formatting": {
+                "font_size": 24,
+                "bold": true,
+                "color": "#1f4e79",
+                "alignment": "center"
+              }
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "position": {"x": 2, "y": 2},
+          "size": {"width": 6, "height": 3},
+          "rows": 4,
+          "cols": 3,
+          "data": [
+            [
+              {
+                "text": "Product",
+                "formatting": {"bold": true, "color": "#ffffff"},
+                "background": "#1f4e79"
+              },
+              {
+                "text": "Price",
+                "formatting": {"bold": true, "color": "#ffffff"},
+                "background": "#1f4e79"
+              },
+              {
+                "text": "Stock",
+                "formatting": {"bold": true, "color": "#ffffff"},
+                "background": "#1f4e79"
+              }
+            ],
+            [
+              {"text": "Laptop", "formatting": {"color": "#333333"}},
+              {"text": "$999", "formatting": {"color": "#e74c3c", "bold": true}},
+              {"text": "15", "formatting": {"color": "#27ae60"}}
+            ],
+            [
+              {"text": "Mouse", "formatting": {"color": "#333333"}},
+              {"text": "$25", "formatting": {"color": "#e74c3c", "bold": true}},
+              {"text": "50", "formatting": {"color": "#27ae60"}}
+            ],
+            [
+              {"text": "Keyboard", "formatting": {"color": "#333333"}},
+              {"text": "$75", "formatting": {"color": "#e74c3c", "bold": true}},
+              {"text": "30", "formatting": {"color": "#27ae60"}}
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chart",
+      "title": {
+        "text": "Performance Comparison",
+        "formatting": {
+          "font_size": 24,
+          "bold": true,
+          "color": "#1f4e79"
+        }
+      },
+      "chart": {
+        "type": "column",
+        "title": "Development Time (Hours)",
+        "position": {"x": 1.5, "y": 2},
+        "size": {"width": 7, "height": 4},
+        "categories": ["Manual PPT", "Basic Script", "OOP Generator"],
+        "series": [
+          {
+            "name": "Setup Time",
+            "values": [8, 4, 2]
+          },
+          {
+            "name": "Content Creation",
+            "values": [12, 8, 3]
+          },
+          {
+            "name": "Maintenance",
+            "values": [6, 4, 1]
+          }
+        ]
+      }
+    },
+    {
+      "type": "content",
+      "title": {
+        "text": "Available Slide Types",
+        "formatting": {
+          "font_size": 28,
+          "bold": true,
+          "color": "#1f4e79"
+        }
+      },
+      "content": [
+        {
+          "text": "title - Title slides with main heading and subtitle",
+          "level": 0,
+          "formatting": {
+            "font_size": 16,
+            "color": "#333333"
+          }
+        },
+        {
+          "text": "content - Bullet point slides with hierarchical content",
+          "level": 0,
+          "formatting": {
+            "font_size": 16,
+            "color": "#333333"
+          }
+        },
+        {
+          "text": "section - Section header slides for organization",
+          "level": 0,
+          "formatting": {
+            "font_size": 16,
+            "color": "#333333"
+          }
+        },
+        {
+          "text": "quote - Quote slides with author attribution",
+          "level": 0,
+          "formatting": {
+            "font_size": 16,
+            "color": "#333333"
+          }
+        },
+        {
+          "text": "blank - Custom layouts with positioned elements",
+          "level": 0,
+          "formatting": {
+            "font_size": 16,
+            "color": "#333333"
+          }
+        },
+        {
+          "text": "chart - Data visualization with multiple chart types",
+          "level": 0,
+          "formatting": {
+            "font_size": 16,
+            "color": "#333333",
+            "bold": true
+          }
+        }
+      ]
+    }
+  ]
+}

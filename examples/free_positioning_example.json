@@ -1,0 +1,499 @@
+{
+  "presentation": {
+    "title": "What is an LLM?",
+    "author": "AI Education Series",
+    "description": "Comprehensive introduction to Large Language Models with free positioning",
+    "version": "1.0"
+  },
+  "slides": [
+    {
+      "type": "title",
+      "title": {
+        "text": "What is an LLM?",
+        "position": {"x": 1.5, "y": 2},
+        "size": {"width": 7, "height": 1.5},
+        "formatting": {
+          "font_size": 40,
+          "bold": true,
+          "color": "#1f4e79",
+          "alignment": "center"
+        }
+      },
+      "subtitle": {
+        "text": "LLM = Large Language Model\n\nAI model trained on huge text datasets\n\nDesigned to understand and generate human-like language",
+        "position": {"x": 1, "y": 4},
+        "size": {"width": 8, "height": 3},
+        "formatting": {
+          "font_size": 20,
+          "color": "#333333",
+          "alignment": "center",
+          "line_spacing": 1.4
+        }
+      }
+    },
+    {
+      "type": "content",
+      "title": {
+        "text": "The Core Concept",
+        "position": {"x": 1, "y": 0.8},
+        "size": {"width": 8, "height": 1},
+        "formatting": {
+          "font_size": 32,
+          "bold": true,
+          "color": "#1f4e79",
+          "alignment": "center"
+        }
+      },
+      "content": {
+        "position": {"x": 1.5, "y": 2.5},
+        "size": {"width": 7, "height": 4},
+        "items": [
+          {
+            "text": "Predicts the next word based on context",
+            "level": 0,
+            "formatting": {
+              "font_size": 20,
+              "color": "#333333",
+              "bold": true
+            }
+          },
+          {
+            "text": "Works like \"super-autocompletion\"",
+            "level": 0,
+            "formatting": {
+              "font_size": 18,
+              "color": "#2c5aa0"
+            }
+          },
+          {
+            "text": "Learns patterns, grammar, and meaning from data",
+            "level": 0,
+            "formatting": {
+              "font_size": 18,
+              "color": "#27ae60"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "content",
+      "title": {
+        "text": "Popular LLMs",
+        "position": {"x": 1, "y": 0.5},
+        "size": {"width": 8, "height": 1},
+        "formatting": {
+          "font_size": 28,
+          "bold": true,
+          "color": "#1f4e79",
+          "alignment": "center"
+        }
+      },
+      "content": {
+        "position": {"x": 1, "y": 2},
+        "size": {"width": 8, "height": 5},
+        "items": [
+          {
+            "text": "OpenAI GPT-3.5 / GPT-4 / GPT-5",
+            "level": 0,
+            "formatting": {
+              "font_size": 20,
+              "color": "#e74c3c",
+              "bold": true
+            }
+          },
+          {
+            "text": "Claude, Gemini, LLaMA, Mistral",
+            "level": 0,
+            "formatting": {
+              "font_size": 18,
+              "color": "#2c5aa0"
+            }
+          },
+          {
+            "text": "Specialized LLMs for legal, medical, or code tasks",
+            "level": 0,
+            "formatting": {
+              "font_size": 16,
+              "color": "#27ae60"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "content",
+      "title": {
+        "text": "How It Works (Simplified)",
+        "position": {"x": 0.5, "y": 0.5},
+        "size": {"width": 9, "height": 1},
+        "formatting": {
+          "font_size": 26,
+          "bold": true,
+          "color": "#1f4e79",
+          "alignment": "center"
+        }
+      },
+      "content": {
+        "position": {"x": 1, "y": 2},
+        "size": {"width": 8, "height": 5},
+        "items": [
+          {
+            "text": "Step-by-Step:",
+            "level": 0,
+            "formatting": {
+              "font_size": 20,
+              "bold": true,
+              "color": "#2c5aa0"
+            }
+          },
+          {
+            "text": "Input text → tokenization (break into word pieces)",
+            "level": 1,
+            "formatting": {
+              "font_size": 16,
+              "color": "#333333"
+            }
+          },
+          {
+            "text": "Neural network processes context",
+            "level": 1,
+            "formatting": {
+              "font_size": 16,
+              "color": "#333333"
+            }
+          },
+          {
+            "text": "Predict next token → generate response",
+            "level": 1,
+            "formatting": {
+              "font_size": 16,
+              "color": "#333333"
+            }
+          },
+          {
+            "text": "Repeat until done",
+            "level": 1,
+            "formatting": {
+              "font_size": 16,
+              "color": "#333333"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "content",
+      "title": {
+        "text": "How LLMs Learn",
+        "position": {"x": 1, "y": 0.5},
+        "size": {"width": 8, "height": 1},
+        "formatting": {
+          "font_size": 28,
+          "bold": true,
+          "color": "#1f4e79",
+          "alignment": "center"
+        }
+      },
+      "content": {
+        "position": {"x": 1, "y": 2},
+        "size": {"width": 8, "height": 5},
+        "items": [
+          {
+            "text": "Trained on billions of words from books, websites, articles",
+            "level": 0,
+            "formatting": {
+              "font_size": 18,
+              "color": "#333333"
+            }
+          },
+          {
+            "text": "Uses transformer architecture for context understanding",
+            "level": 0,
+            "formatting": {
+              "font_size": 18,
+              "color": "#2c5aa0"
+            }
+          },
+          {
+            "text": "Fine-tuning for special domains",
+            "level": 0,
+            "formatting": {
+              "font_size": 18,
+              "color": "#27ae60"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "content",
+      "title": {
+        "text": "What LLMs Can Do",
+        "position": {"x": 1, "y": 0.5},
+        "size": {"width": 8, "height": 1},
+        "formatting": {
+          "font_size": 28,
+          "bold": true,
+          "color": "#1f4e79",
+          "alignment": "center"
+        }
+      },
+      "content": {
+        "position": {"x": 1, "y": 2},
+        "size": {"width": 8, "height": 5},
+        "items": [
+          {
+            "text": "Answer questions & explain concepts",
+            "level": 0,
+            "formatting": {
+              "font_size": 16,
+              "color": "#333333"
+            }
+          },
+          {
+            "text": "Write text: articles, scripts, stories",
+            "level": 0,
+            "formatting": {
+              "font_size": 16,
+              "color": "#333333"
+            }
+          },
+          {
+            "text": "Translate languages",
+            "level": 0,
+            "formatting": {
+              "font_size": 16,
+              "color": "#333333"
+            }
+          },
+          {
+            "text": "Generate & debug code",
+            "level": 0,
+            "formatting": {
+              "font_size": 16,
+              "color": "#333333"
+            }
+          },
+          {
+            "text": "Summarize large documents",
+            "level": 0,
+            "formatting": {
+              "font_size": 16,
+              "color": "#333333"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "content",
+      "title": {
+        "text": "What LLMs Can't (Yet) Do Well",
+        "position": {"x": 0.5, "y": 0.5},
+        "size": {"width": 9, "height": 1},
+        "formatting": {
+          "font_size": 24,
+          "bold": true,
+          "color": "#e74c3c",
+          "alignment": "center"
+        }
+      },
+      "content": {
+        "position": {"x": 1, "y": 2},
+        "size": {"width": 8, "height": 5},
+        "items": [
+          {
+            "text": "No \"true understanding\" like humans",
+            "level": 0,
+            "formatting": {
+              "font_size": 18,
+              "color": "#333333"
+            }
+          },
+          {
+            "text": "Can make hallucinations (incorrect but confident answers)",
+            "level": 0,
+            "formatting": {
+              "font_size": 18,
+              "color": "#e74c3c"
+            }
+          },
+          {
+            "text": "Limited by training data's scope and recency",
+            "level": 0,
+            "formatting": {
+              "font_size": 18,
+              "color": "#f39c12"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "content",
+      "title": {
+        "text": "Real-World Uses",
+        "position": {"x": 1, "y": 0.5},
+        "size": {"width": 8, "height": 1},
+        "formatting": {
+          "font_size": 28,
+          "bold": true,
+          "color": "#1f4e79",
+          "alignment": "center"
+        }
+      },
+      "content": {
+        "position": {"x": 1, "y": 2},
+        "size": {"width": 8, "height": 5},
+        "items": [
+          {
+            "text": "Chatbots & customer support",
+            "level": 0,
+            "formatting": {
+              "font_size": 18,
+              "color": "#333333"
+            }
+          },
+          {
+            "text": "Content creation & marketing",
+            "level": 0,
+            "formatting": {
+              "font_size": 18,
+              "color": "#333333"
+            }
+          },
+          {
+            "text": "Education & tutoring",
+            "level": 0,
+            "formatting": {
+              "font_size": 18,
+              "color": "#333333"
+            }
+          },
+          {
+            "text": "Research assistance",
+            "level": 0,
+            "formatting": {
+              "font_size": 18,
+              "color": "#333333"
+            }
+          },
+          {
+            "text": "Programming & data analysis",
+            "level": 0,
+            "formatting": {
+              "font_size": 18,
+              "color": "#333333"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "content",
+      "title": {
+        "text": "Challenges to Manage",
+        "position": {"x": 1, "y": 0.5},
+        "size": {"width": 8, "height": 1},
+        "formatting": {
+          "font_size": 26,
+          "bold": true,
+          "color": "#e74c3c",
+          "alignment": "center"
+        }
+      },
+      "content": {
+        "position": {"x": 1, "y": 2},
+        "size": {"width": 8, "height": 5},
+        "items": [
+          {
+            "text": "Bias in training data",
+            "level": 0,
+            "formatting": {
+              "font_size": 18,
+              "color": "#e74c3c"
+            }
+          },
+          {
+            "text": "Misinformation risk",
+            "level": 0,
+            "formatting": {
+              "font_size": 18,
+              "color": "#f39c12"
+            }
+          },
+          {
+            "text": "Privacy & data security",
+            "level": 0,
+            "formatting": {
+              "font_size": 18,
+              "color": "#9b59b6"
+            }
+          },
+          {
+            "text": "Job displacement concerns",
+            "level": 0,
+            "formatting": {
+              "font_size": 18,
+              "color": "#34495e"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "content",
+      "title": {
+        "text": "LLM in a Nutshell",
+        "position": {"x": 1, "y": 0.5},
+        "size": {"width": 8, "height": 1},
+        "formatting": {
+          "font_size": 32,
+          "bold": true,
+          "color": "#1f4e79",
+          "alignment": "center"
+        }
+      },
+      "content": {
+        "position": {"x": 1, "y": 2.5},
+        "size": {"width": 8, "height": 4},
+        "items": [
+          {
+            "text": "LLMs = powerful AI for language tasks",
+            "level": 0,
+            "formatting": {
+              "font_size": 20,
+              "color": "#2c5aa0",
+              "bold": true
+            }
+          },
+          {
+            "text": "Learn from massive text datasets",
+            "level": 0,
+            "formatting": {
+              "font_size": 18,
+              "color": "#27ae60"
+            }
+          },
+          {
+            "text": "Many applications but also risks",
+            "level": 0,
+            "formatting": {
+              "font_size": 18,
+              "color": "#e74c3c"
+            }
+          },
+          {
+            "text": "Ongoing research → more capable, safer models",
+            "level": 0,
+            "formatting": {
+              "font_size": 18,
+              "color": "#9b59b6"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

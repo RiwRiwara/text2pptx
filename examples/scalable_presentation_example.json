@@ -1,0 +1,502 @@
+{
+  "presentation": {
+    "title": "Scalable Architecture Demo",
+    "author": "JSON Slide Generator v2.0",
+    "description": "Demonstration of scalable plugin architecture with transitions and advanced features",
+    "version": "2.0",
+    "config": {
+      "slide_size": "standard_4_3",
+      "default_transition": "fade",
+      "default_font": "Calibri",
+      "enable_animations": true
+    }
+  },
+  "slides": [
+    {
+      "type": "title",
+      "background": {
+        "gradient": {
+          "colors": ["#667eea", "#764ba2"]
+        }
+      },
+      "transition": {
+        "type": "fade",
+        "speed": "medium",
+        "duration": 1000
+      },
+      "title": {
+        "text": "Scalable Slide Generator v2.0",
+        "position": {"x": 1, "y": 2.5},
+        "size": {"width": 8, "height": 1.5},
+        "formatting": {
+          "font_size": 44,
+          "bold": true,
+          "color": "#ffffff",
+          "alignment": "center"
+        }
+      },
+      "subtitle": {
+        "text": "Plugin Architecture • Transitions • Enhanced Extensibility\nBuilt for Scale and Future Growth",
+        "position": {"x": 1, "y": 4.5},
+        "size": {"width": 8, "height": 2},
+        "formatting": {
+          "font_size": 20,
+          "color": "#f8f9fa",
+          "alignment": "center",
+          "line_spacing": 1.4
+        }
+      }
+    },
+    {
+      "type": "content",
+      "background": {
+        "image": "https://images.unsplash.com/photo-1518186285589-2f7649de83e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+      },
+      "transition": {
+        "type": "push",
+        "speed": "medium"
+      },
+      "title": {
+        "text": "🏗️ New Architecture Benefits",
+        "position": {"x": 1, "y": 0.8},
+        "size": {"width": 8, "height": 1},
+        "formatting": {
+          "font_size": 32,
+          "bold": true,
+          "color": "#ffffff",
+          "alignment": "center"
+        }
+      },
+      "content": {
+        "position": {"x": 1.5, "y": 2.5},
+        "size": {"width": 7, "height": 4.5},
+        "items": [
+          {
+            "text": "🔌 Plugin Architecture",
+            "level": 0,
+            "formatting": {
+              "font_size": 22,
+              "color": "#ffffff",
+              "bold": true
+            }
+          },
+          {
+            "text": "Easy to add new slide types without modifying core code",
+            "level": 1,
+            "formatting": {
+              "font_size": 16,
+              "color": "#f8f9fa"
+            }
+          },
+          {
+            "text": "🎬 Transition System",
+            "level": 0,
+            "formatting": {
+              "font_size": 22,
+              "color": "#ffffff",
+              "bold": true
+            }
+          },
+          {
+            "text": "Support for fade, push, wipe, split, and more transitions",
+            "level": 1,
+            "formatting": {
+              "font_size": 16,
+              "color": "#f8f9fa"
+            }
+          },
+          {
+            "text": "⚙️ Configuration Management",
+            "level": 0,
+            "formatting": {
+              "font_size": 22,
+              "color": "#ffffff",
+              "bold": true
+            }
+          },
+          {
+            "text": "Centralized settings and extensible defaults",
+            "level": 1,
+            "formatting": {
+              "font_size": 16,
+              "color": "#f8f9fa"
+            }
+          },
+          {
+            "text": "🔮 Future-Ready",
+            "level": 0,
+            "formatting": {
+              "font_size": 22,
+              "color": "#ffffff",
+              "bold": true
+            }
+          },
+          {
+            "text": "Built for animations, advanced effects, and extensibility",
+            "level": 1,
+            "formatting": {
+              "font_size": 16,
+              "color": "#f8f9fa"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "section",
+      "background": {
+        "gradient": {
+          "colors": ["#ffecd2", "#fcb69f"]
+        }
+      },
+      "transition": {
+        "type": "wipe",
+        "speed": "fast"
+      },
+      "title": {
+        "text": "🎯 Transition Showcase",
+        "position": {"x": 1, "y": 2.5},
+        "size": {"width": 8, "height": 1.5},
+        "formatting": {
+          "font_size": 36,
+          "bold": true,
+          "color": "#8b4513",
+          "alignment": "center"
+        }
+      },
+      "subtitle": {
+        "text": "Each slide can have its own transition effect",
+        "position": {"x": 1, "y": 4.5},
+        "size": {"width": 8, "height": 1},
+        "formatting": {
+          "font_size": 18,
+          "color": "#5d4037",
+          "alignment": "center"
+        }
+      }
+    },
+    {
+      "type": "blank",
+      "background": {
+        "color": "#f8f9fa"
+      },
+      "transition": {
+        "type": "split",
+        "speed": "medium"
+      },
+      "elements": [
+        {
+          "type": "textbox",
+          "position": {"x": 1, "y": 0.5},
+          "size": {"width": 8, "height": 1},
+          "content": [
+            {
+              "text": "🔧 Plugin System Demo",
+              "formatting": {
+                "font_size": 28,
+                "bold": true,
+                "color": "#2c5aa0",
+                "alignment": "center"
+              }
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "position": {"x": 1, "y": 2},
+          "size": {"width": 2.5, "height": 1.5},
+          "shape_type": "rounded_rectangle",
+          "fill_color": "#e74c3c",
+          "text": {
+            "content": "Title Plugin",
+            "formatting": {
+              "font_size": 16,
+              "bold": true,
+              "color": "#ffffff",
+              "alignment": "center"
+            }
+          }
+        },
+        {
+          "type": "shape",
+          "position": {"x": 3.75, "y": 2},
+          "size": {"width": 2.5, "height": 1.5},
+          "shape_type": "rounded_rectangle",
+          "fill_color": "#27ae60",
+          "text": {
+            "content": "Content Plugin",
+            "formatting": {
+              "font_size": 16,
+              "bold": true,
+              "color": "#ffffff",
+              "alignment": "center"
+            }
+          }
+        },
+        {
+          "type": "shape",
+          "position": {"x": 6.5, "y": 2},
+          "size": {"width": 2.5, "height": 1.5},
+          "shape_type": "rounded_rectangle",
+          "fill_color": "#3498db",
+          "text": {
+            "content": "Chart Plugin",
+            "formatting": {
+              "font_size": 16,
+              "bold": true,
+              "color": "#ffffff",
+              "alignment": "center"
+            }
+          }
+        },
+        {
+          "type": "shape",
+          "position": {"x": 1, "y": 4},
+          "size": {"width": 2.5, "height": 1.5},
+          "shape_type": "rounded_rectangle",
+          "fill_color": "#9b59b6",
+          "text": {
+            "content": "Quote Plugin",
+            "formatting": {
+              "font_size": 16,
+              "bold": true,
+              "color": "#ffffff",
+              "alignment": "center"
+            }
+          }
+        },
+        {
+          "type": "shape",
+          "position": {"x": 3.75, "y": 4},
+          "size": {"width": 2.5, "height": 1.5},
+          "shape_type": "rounded_rectangle",
+          "fill_color": "#f39c12",
+          "text": {
+            "content": "Blank Plugin",
+            "formatting": {
+              "font_size": 16,
+              "bold": true,
+              "color": "#ffffff",
+              "alignment": "center"
+            }
+          }
+        },
+        {
+          "type": "shape",
+          "position": {"x": 6.5, "y": 4},
+          "size": {"width": 2.5, "height": 1.5},
+          "shape_type": "rounded_rectangle",
+          "fill_color": "#1abc9c",
+          "text": {
+            "content": "Custom Plugin",
+            "formatting": {
+              "font_size": 16,
+              "bold": true,
+              "color": "#ffffff",
+              "alignment": "center"
+            }
+          }
+        },
+        {
+          "type": "textbox",
+          "position": {"x": 1, "y": 6},
+          "size": {"width": 8, "height": 1.5},
+          "content": [
+            {
+              "text": "Each plugin is independent and can be easily extended or replaced",
+              "formatting": {
+                "font_size": 16,
+                "color": "#333333",
+                "alignment": "center",
+                "italic": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "background": {
+        "gradient": {
+          "colors": ["#a8edea", "#fed6e3"]
+        }
+      },
+      "transition": {
+        "type": "reveal",
+        "speed": "slow"
+      },
+      "quote": {
+        "text": "The best architecture is the one that grows with your needs, not against them.",
+        "position": {"x": 1, "y": 2},
+        "size": {"width": 8, "height": 3},
+        "formatting": {
+          "font_size": 26,
+          "color": "#2c5aa0",
+          "alignment": "center",
+          "italic": true,
+          "line_spacing": 1.4
+        }
+      },
+      "author": {
+        "text": "Software Architecture Principles",
+        "position": {"x": 1, "y": 5.5},
+        "size": {"width": 8, "height": 1},
+        "formatting": {
+          "font_size": 18,
+          "color": "#666666",
+          "alignment": "right"
+        }
+      }
+    },
+    {
+      "type": "content",
+      "background": {
+        "gradient": {
+          "colors": ["#ff9a9e", "#fecfef"]
+        }
+      },
+      "transition": {
+        "type": "wheel",
+        "speed": "medium"
+      },
+      "title": {
+        "text": "🚀 Future Enhancements",
+        "position": {"x": 1, "y": 0.8},
+        "size": {"width": 8, "height": 1},
+        "formatting": {
+          "font_size": 28,
+          "bold": true,
+          "color": "#8b1538",
+          "alignment": "center"
+        }
+      },
+      "content": {
+        "position": {"x": 1, "y": 2.5},
+        "size": {"width": 8, "height": 4.5},
+        "items": [
+          {
+            "text": "🎭 Advanced Animations",
+            "level": 0,
+            "formatting": {
+              "font_size": 20,
+              "color": "#8b1538",
+              "bold": true
+            }
+          },
+          {
+            "text": "Element-level animations with timing control",
+            "level": 1,
+            "formatting": {
+              "font_size": 16,
+              "color": "#5d4037"
+            }
+          },
+          {
+            "text": "🎨 Advanced Visual Effects",
+            "level": 0,
+            "formatting": {
+              "font_size": 20,
+              "color": "#8b1538",
+              "bold": true
+            }
+          },
+          {
+            "text": "Shadows, reflections, 3D effects, and more",
+            "level": 1,
+            "formatting": {
+              "font_size": 16,
+              "color": "#5d4037"
+            }
+          },
+          {
+            "text": "🔌 Plugin Marketplace",
+            "level": 0,
+            "formatting": {
+              "font_size": 20,
+              "color": "#8b1538",
+              "bold": true
+            }
+          },
+          {
+            "text": "Community-contributed slide types and effects",
+            "level": 1,
+            "formatting": {
+              "font_size": 16,
+              "color": "#5d4037"
+            }
+          },
+          {
+            "text": "🤖 AI Integration",
+            "level": 0,
+            "formatting": {
+              "font_size": 20,
+              "color": "#8b1538",
+              "bold": true
+            }
+          },
+          {
+            "text": "AI-powered content generation and design suggestions",
+            "level": 1,
+            "formatting": {
+              "font_size": 16,
+              "color": "#5d4037"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "blank",
+      "background": {
+        "image": "https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+      },
+      "transition": {
+        "type": "newsflash",
+        "speed": "fast"
+      },
+      "elements": [
+        {
+          "type": "textbox",
+          "position": {"x": 1, "y": 2.5},
+          "size": {"width": 8, "height": 2.5},
+          "content": [
+            {
+              "text": "Ready for the Future",
+              "formatting": {
+                "font_size": 48,
+                "bold": true,
+                "color": "#ffffff",
+                "alignment": "center"
+              }
+            },
+            {
+              "text": "Scalable • Extensible • Beautiful",
+              "formatting": {
+                "font_size": 24,
+                "color": "#f8f9fa",
+                "alignment": "center"
+              }
+            }
+          ]
+        },
+        {
+          "type": "shape",
+          "position": {"x": 3.5, "y": 5.5},
+          "size": {"width": 3, "height": 1},
+          "shape_type": "rounded_rectangle",
+          "fill_color": "#e74c3c",
+          "text": {
+            "content": "Get Started Today!",
+            "formatting": {
+              "font_size": 18,
+              "bold": true,
+              "color": "#ffffff",
+              "alignment": "center"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
