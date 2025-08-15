@@ -75,7 +75,7 @@
                 <i class="fas fa-file-upload mr-2"></i>Resources
             </h2>
             <div class="flex space-x-2">
-                <input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx,.txt,.md,.jpg,.jpeg,.png,.gif,.ppt,.pptx,.json,.csv" 
+                <input type="file" id="fileInput" x-ref="fileInput" multiple accept=".pdf,.doc,.docx,.txt,.md,.jpg,.jpeg,.png,.gif,.ppt,.pptx,.json,.csv" 
                        @change="uploadFiles($event)" class="hidden">
                 <button @click="$refs.fileInput.click()" class="bg-secondary text-white px-4 py-2 rounded-md hover:bg-pink-700">
                     <i class="fas fa-plus mr-2"></i>Upload Files
